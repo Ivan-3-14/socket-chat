@@ -1,0 +1,36 @@
+plugins {
+    id 'java'
+    id 'com.github.johnrengelman.shadow' version '7.1.0'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation project(':common')
+    implementation 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+
+    implementation 'org.slf4j:slf4j-api:2.0.15'
+    implementation 'ch.qos.logback:logback-classic:1.5.13'
+
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.12.3'
+    implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310"
+
+    testImplementation project(':common')
+    testImplementation 'junit:junit:4.13.1'
+    testImplementation("org.junit.jupiter:junit-jupiter-api:5.6.0")
+    testImplementation 'org.junit.jupiter:junit-jupiter-engine:5.6.0'
+    testImplementation("org.mockito:mockito-core:5.1.0")
+}
+
+jar {
+    manifest {
+        attributes 'Main-Class': 'ChatClientApp'
+    }
+}
+
+test {
+    useJUnitPlatform()
+}
